@@ -12,6 +12,7 @@ export const createPetSchema = z.object({
 
 export const listPetsSchema = z.object({
   city: z.string().min(1, 'Cidade é obrigatória'),
+  name: z.string().optional(),
   age: z.enum(['puppy', 'adult', 'senior']).optional(),
   size: z.enum(['small', 'medium', 'large']).optional(),
   energy: z.enum(['low', 'medium', 'high']).optional(),

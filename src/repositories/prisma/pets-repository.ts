@@ -57,6 +57,11 @@ export class PrismaPetsRepository implements PetsRepository {
       },
     }
 
+    if (filters.name) {
+      where.name = {
+        contains: filters.name,
+      }
+    }
     if (filters.age) where.age = filters.age
     if (filters.size) where.size = filters.size
     if (filters.energy) where.energy = filters.energy

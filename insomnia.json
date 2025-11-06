@@ -1,0 +1,245 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2024-01-01T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "req_create_org",
+      "parentId": "fld_orgs",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "url": "{{ _.base_url }}/orgs",
+      "name": "Criar ORG",
+      "description": "Cadastra uma nova organização",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"ORG Teste\",\n  \"email\": \"teste@example.com\",\n  \"password\": \"123456\",\n  \"address\": \"Rua Teste, 123 - São Paulo\",\n  \"whatsapp\": \"11999999999\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1704067200000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_login_org",
+      "parentId": "fld_orgs",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "url": "{{ _.base_url }}/sessions",
+      "name": "Login ORG",
+      "description": "Autentica uma ORG e retorna token JWT",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"teste@example.com\",\n  \"password\": \"123456\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1704067199000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_create_pet",
+      "parentId": "fld_pets",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "url": "{{ _.base_url }}/pets",
+      "name": "Criar Pet",
+      "description": "Cadastra um novo pet (requer autenticação)",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Rex\",\n  \"description\": \"Cachorro muito amigável\",\n  \"age\": \"adult\",\n  \"size\": \"large\",\n  \"energy\": \"high\",\n  \"independence\": \"medium\",\n  \"environment\": \"outdoor\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.auth_token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1704067200000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_get_pet_by_id",
+      "parentId": "fld_pets",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "url": "{{ _.base_url }}/pets/{{ _.pet_id }}",
+      "name": "Buscar Pet por ID",
+      "description": "Retorna os detalhes de um pet específico",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1704067199000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_list_pets",
+      "parentId": "fld_pets",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "url": "{{ _.base_url }}/pets",
+      "name": "Listar Pets",
+      "description": "Lista pets filtrados por cidade",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "city",
+          "value": "São Paulo",
+          "description": "Cidade (obrigatório)"
+        },
+        {
+          "name": "name",
+          "value": "",
+          "description": "Nome do pet (busca parcial, opcional)"
+        },
+        {
+          "name": "age",
+          "value": "adult",
+          "description": "Idade: puppy, adult, senior (opcional)"
+        },
+        {
+          "name": "size",
+          "value": "large",
+          "description": "Porte: small, medium, large (opcional)"
+        },
+        {
+          "name": "energy",
+          "value": "high",
+          "description": "Energia: low, medium, high (opcional)"
+        },
+        {
+          "name": "independence",
+          "value": "medium",
+          "description": "Independência: low, medium, high (opcional)"
+        },
+        {
+          "name": "environment",
+          "value": "outdoor",
+          "description": "Ambiente: indoor, outdoor, both (opcional)"
+        }
+      ],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1704067198000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "fld_orgs",
+      "parentId": "wrk_findafriend",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "name": "ORGs",
+      "description": "Endpoints relacionados a organizações",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1704067200000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_pets",
+      "parentId": "wrk_findafriend",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "name": "Pets",
+      "description": "Endpoints relacionados a pets",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1704067199000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "env_base",
+      "parentId": "wrk_findafriend",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:3333",
+        "auth_token": "",
+        "pet_id": ""
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "base_url",
+          "auth_token",
+          "pet_id"
+        ]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1704067200000,
+      "_type": "environment"
+    },
+    {
+      "_id": "wrk_findafriend",
+      "parentId": null,
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "name": "Find-A-Friend API",
+      "description": "API REST para sistema de adoção de animais",
+      "scope": null,
+      "_type": "workspace"
+    }
+  ]
+}
+

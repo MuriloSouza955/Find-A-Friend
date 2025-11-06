@@ -43,6 +43,7 @@ export class PetsController {
     try {
       const filters = {
         city: req.query.city as string,
+        name: req.query.name as string,
         age: req.query.age as any,
         size: req.query.size as any,
         energy: req.query.energy as any,

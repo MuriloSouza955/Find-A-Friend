@@ -273,6 +273,30 @@ describe('Pets Routes E2E', () => {
       expect(response.body.pets).toBeInstanceOf(Array)
       expect(response.body.pets.length).toBe(0)
     })
+
+    it('deve filtrar pets por nome', async () => {
+      const response = await request(app)
+        .get('/pets')
+        .query({ city: 'São Paulo', name: 'Rex' })
+
+      expect(response.status).toBe(200)
+      expect(response.body.pets).toBeInstanceOf(Array)
+      response.body.pets.forEach((pet: any) => {
+        expect(pet.name.toLowerCase()).toContain('rex')
+      })
+    })
+
+    it('deve filtrar pets por nome parcial', async () => {
+      const response = await request(app)
+        .get('/pets')
+        .query({ city: 'São Paulo', name: 'Max' })
+
+      expect(response.status).toBe(200)
+      expect(response.body.pets).toBeInstanceOf(Array)
+      response.body.pets.forEach((pet: any) => {
+        expect(pet.name.toLowerCase()).toContain('max')
+      })
+    })
   })
 })
 

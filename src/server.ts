@@ -1,3 +1,4 @@
+import 'dotenv/config'
 import { prisma } from './database/prisma'
 import { createApp } from './app'
 

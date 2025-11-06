@@ -64,12 +64,17 @@ npm install
 3. Configure as variáveis de ambiente:
 
 ```bash
-cp .env.example .env
+cp env.example .env
 ```
 
-Edite o arquivo `.env` e configure:
-- `DATABASE_URL`: URL do banco de dados (SQLite por padrão)
-- `JWT_SECRET`: Chave secreta para JWT
+Ou crie manualmente o arquivo `.env` na raiz do projeto com:
+
+```env
+DATABASE_URL="file:./dev.db"
+JWT_SECRET="find-a-friend-secret-key-change-in-production"
+```
+
+**Importante:** O arquivo `.env` é carregado automaticamente quando você executa a aplicação. Se não existir, você receberá um erro.
 
 4. Execute as migrations:
 
@@ -233,15 +238,18 @@ Lista pets filtrados por cidade e características opcionais.
 
 **Query Parameters:**
 - `city` (obrigatório): Cidade para filtrar
+- `name` (opcional): Nome do pet (busca parcial, case-insensitive)
 - `age` (opcional): "puppy" | "adult" | "senior"
 - `size` (opcional): "small" | "medium" | "large"
 - `energy` (opcional): "low" | "medium" | "high"
 - `independence` (opcional): "low" | "medium" | "high"
 - `environment` (opcional): "indoor" | "outdoor" | "both"
 
-**Exemplo:**
+**Exemplos:**
 ```
 GET /pets?city=São Paulo&age=adult&size=large
+GET /pets?city=São Paulo&name=Rex
+GET /pets?city=São Paulo&name=Rex&age=adult
 ```
 
 **Response:**
@@ -265,6 +273,63 @@ GET /pets?city=São Paulo&age=adult&size=large
     }
   ]
 }
+```
+
+## Testando a API
+
+### Com Insomnia
+
+O projeto inclui um arquivo de configuração do Insomnia (`insomnia.json`) que pode ser importado diretamente. Veja o arquivo [INSOMNIA.md](./INSOMNIA.md) para instruções detalhadas.
+
+**Passos rápidos:**
+1. Abra o Insomnia
+2. Importe o arquivo `insomnia.json`
+3. Configure a variável `auth_token` após fazer login
+4. Comece a testar!
+
+### Com cURL
+
+Exemplos de requisições usando cURL:
+
+```bash
+# Criar ORG
+curl -X POST http://localhost:3333/orgs \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "ORG Teste",
+    "email": "teste@example.com",
+    "password": "123456",
+    "address": "Rua Teste, 123 - São Paulo",
+    "whatsapp": "11999999999"
+  }'
+
+# Login
+curl -X POST http://localhost:3333/sessions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "teste@example.com",
+    "password": "123456"
+  }'
+
+# Criar Pet (substitua TOKEN pelo token retornado no login)
+curl -X POST http://localhost:3333/pets \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer TOKEN" \
+  -d '{
+    "name": "Rex",
+    "description": "Cachorro muito amigável",
+    "age": "adult",
+    "size": "large"
+  }'
+
+# Listar Pets
+curl "http://localhost:3333/pets?city=São Paulo&age=adult"
+
+# Buscar Pet por Nome
+curl "http://localhost:3333/pets?city=São Paulo&name=Rex"
+
+# Buscar Pet por ID
+curl http://localhost:3333/pets/PET_ID
 ```
 
 ## Princípios SOLID Aplicados

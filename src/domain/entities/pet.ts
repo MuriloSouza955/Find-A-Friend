@@ -25,6 +25,7 @@ export interface CreatePetData {
 
 export interface PetFilters {
   city: string
+  name?: string
   age?: 'puppy' | 'adult' | 'senior'
   size?: 'small' | 'medium' | 'large'
   energy?: 'low' | 'medium' | 'high'
