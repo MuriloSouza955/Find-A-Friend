@@ -1,0 +1,43 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Org {
+  id          String   @id @default(uuid())
+  name        String
+  email       String   @unique
+  password    String
+  address     String
+  whatsapp    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  pets        Pet[]
+
+  @@map("orgs")
+}
+
+model Pet {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  age         String?  // "puppy", "adult", "senior"
+  size        String?  // "small", "medium", "large"
+  energy      String?  // "low", "medium", "high"
+  independence String? // "low", "medium", "high"
+  environment String?  // "indoor", "outdoor", "both"
+  orgId       String
+  org         Org      @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("pets")
+}
+
