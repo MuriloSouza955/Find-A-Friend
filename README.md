@@ -132,6 +132,12 @@ Os testes e2e cobrem:
 
 Os testes e2e utilizam um banco de dados SQLite isolado para cada execução, garantindo que não haja interferência entre testes.
 
+### CI/CD
+
+O projeto possui integração contínua configurada com GitHub Actions. Os testes são executados automaticamente em cada push e pull request nas branches `master` e `main`, testando em múltiplas versões do Node.js (18.x e 20.x).
+
+Para verificar o status dos testes, acesse a aba "Actions" no repositório do GitHub.
+
 ## Endpoints da API
 
 ### ORGs
